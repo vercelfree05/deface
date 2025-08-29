@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HACKED BY BD Anonymous & K14M-69 | Bangladesh Cyber Security</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #000;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        #background-video {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -1;
+            opacity: 0.65;
+            filter: grayscale(70%) brightness(75%);
+            object-fit: cover;
+        }
+
+        #audio-element {
+            display: none;
+        }
+
+        #profile-container {
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+            padding: 20px;
+            box-sizing: border-box;
+            background: none;
+            border: none;
+            z-index: 1;
+            margin-top: -50px;
+        }
+
+        .logos-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .logo-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.7);
+            opacity: 0;
+            animation: fadeIn 2s ease-in-out forwards;
+            border: 2px solid #ff3333;
+            border-radius: 5px;
+        }
+
+        .logo-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .logo-container:hover .logo-image {
+            transform: scale(1.1);
+        }
+
+        .logo-container::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(0, 255, 255, 0),
+                rgba(0, 255, 255, 0),
+                rgba(0, 255, 255, 0.3),
+                rgba(0, 255, 255, 0)
+            );
+            transform: rotate(30deg);
+            animation: shine 3s infinite;
+            z-index: 2;
+        }
+
+        @keyframes shine {
+            0% { left: -50%; }
+            100% { left: 150%; }
+        }
+
+        .hacker-text {
+            font-size: 1.2rem;
+            margin: 15px 0;
+            opacity: 0;
+            transform: translateY(15px);
+            animation: textAppear 1.5s ease-in-out forwards;
+            line-height: 1.8;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.9), 0 0 15px rgba(0, 0, 0, 0.6);
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        #text1 {
+            animation-delay: 0.5s;
+            color: #ff3333;
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+        
+        #text2 {
+            animation-delay: 1.5s;
+            color: #ff3333;
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+        
+        #text3 { animation-delay: 2.5s; color: #3399ff; }
+        #text4 { animation-delay: 3.5s; color: #33cc33; }
+        #text5 { animation-delay: 4.5s; color: #cc33cc; }
+        #text6 { 
+            animation-delay: 5.5s; 
+            color: #ff9933;
+            margin-bottom: 15px;
+        }
+        
+        #text7 { 
+            animation-delay: 6.5s; 
+            color: #ff9933;
+            margin-bottom: 15px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeIn 2s ease-in-out 8s forwards;
+            z-index: 1;
+            width: 100%;
+        }
+        
+        .telegram-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        
+        .action-button {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 250px;
+            max-width: 100%;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        .telegram-button {
+            background-color: #0088cc;
+            border: 1px solid #0088cc;
+        }
+        
+        .telegram-button:hover {
+            background-color: #006699;
+            transform: scale(1.05);
+        }
+        
+        #audio-button {
+            background-color: rgba(0, 0, 0, 0.7);
+            border: 1px solid #ff3333;
+        }
+        
+        #audio-button:hover {
+            background-color: rgba(255, 51, 51, 0.5);
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes textAppear {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .telegram-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .logos-container {
+                gap: 20px;
+            }
+            
+            .logo-container {
+                width: 140px;
+                height: 140px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #profile-container {
+                margin-top: -30px;
+            }
+            
+            .logo-container {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .hacker-text {
+                font-size: 1rem;
+            }
+            
+            #text1, #text2 {
+                font-size: 1.8rem;
+                margin-bottom: 15px;
+            }
+            
+            .action-button {
+                font-size: 0.9rem;
+                padding: 8px 15px;
+                width: 220px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <video id="background-video" autoplay loop muted playsinline>
+        <source src="https://envs.sh/Q1l.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <audio id="audio-element" loop>
+        <source src="https://envs.sh/EPt.mp4" type="audio/mp4">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div id="profile-container">
+        <div class="logos-container">
+            <div class="logo-container">
+                <img class="logo-image" src="https://envs.sh/Q1k.jpg" alt="K14M-69 Logo" onerror="this.src='https://envs.sh/Q1k.jpg';">
+            </div>
+            <div class="logo-container">
+                <img class="logo-image" src="https://i.postimg.cc/9ML1g8Bn/IMG-20250827-234545-392.jpg" alt="BD Anonymous Logo" onerror="this.src='https://i.postimg.cc/9ML1g8Bn/IMG-20250827-234545-392.jpg';">
+            </div>
+        </div>
+        
+        <div id="text1" class="hacker-text">HACKED BY BD Anonymous</div>
+        <div id="text2" class="hacker-text">HACKED BY K14M-69</div>
+        <div id="text3" class="hacker-text">Indian hackers hacked some Bangladeshi websites, so a massive cyber attack has been launched against India.</div>
+        <div id="text4" class="hacker-text">Cyber attack by K14M-69</div>
+        <div id="text5" class="hacker-text">Cyber attack by BD Anonymous</div>
+        <div id="text6" class="hacker-text">We Are Anonymous</div>
+        <div id="text7" class="hacker-text">We Are Legion</div>
+        
+        <div class="action-buttons">
+            <div class="telegram-buttons">
+                <a class="action-button telegram-button" href="https://t.me/K14M69" target="_blank">
+                    <i class="fab fa-telegram"></i>
+                    <span>Join Our Telegram</span>
+                </a>
+                <a class="action-button telegram-button" href="https://t.me/sG9Uef8mbyoxYWVk" target="_blank">
+                    <i class="fab fa-telegram"></i>
+                    <span>Our Channel</span>
+                </a>
+            </div>
+            <button id="audio-button" class="action-button">
+                <i class="fas fa-volume-up"></i>
+                <span>Play Audio</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audioElement = document.getElementById('audio-element');
+            const audioButton = document.getElementById('audio-button');
+            let audioPlaying = false;
+
+            // Improved image error handling
+            const logoImages = document.querySelectorAll('.logo-image');
+            logoImages.forEach((img, index) => {
+                img.addEventListener('error', () => {
+                    console.log('Logo image failed to load');
+                    if (index === 0) {
+                        img.src = 'https://envs.sh/2d2.jpg';
+                    } else {
+                        img.src = 'https://i.postimg.cc/9ML1g8Bn/IMG-20250827-234545-392.jpg';
+                    }
+                });
+            });
+
+            // Audio control functionality
+            audioButton.addEventListener('click', () => {
+                if (audioPlaying) {
+                    audioElement.pause();
+                    audioButton.innerHTML = '<i class="fas fa-volume-up"></i><span>Play Audio</span>';
+                    audioPlaying = false;
+                } else {
+                    audioElement.play()
+                        .then(() => {
+                            audioButton.innerHTML = '<i class="fas fa-volume-mute"></i><span>Pause Audio</span>';
+                            audioPlaying = true;
+                        })
+                        .catch(error => {
+                            console.log('Audio playback failed:', error);
+                            audioButton.innerHTML = '<i class="fas fa-exclamation-triangle"></i><span>Playback Blocked</span>';
+                            setTimeout(() => {
+                                alert('Audio playback was blocked by your browser. Please click the audio button again to enable sound.');
+                            }, 500);
+                        });
+                }
+            });
+
+            // Set initial volume
+            audioElement.volume = 0.4;
+
+            // Typing effect for text
+            const texts = document.querySelectorAll('.hacker-text');
+            texts.forEach(text => {
+                const originalText = text.textContent;
+                text.textContent = '';
+                const delay = parseFloat(getComputedStyle(text).animationDelay) * 1000;
+
+                setTimeout(() => {
+                    let i = 0;
+                    const typing = setInterval(() => {
+                        if (i < originalText.length) {
+                            text.textContent += originalText.charAt(i);
+                            i++;
+                        } else {
+                            clearInterval(typing);
+                        }
+                    }, 40);
+                }, delay);
+            });
+
+            // Error handling for audio
+            audioElement.addEventListener('error', () => {
+                console.error('Audio failed to load. Check if the file has an audio track.');
+                audioButton.innerHTML = '<i class="fas fa-exclamation-triangle"></i><span>Audio Error</span>';
+                audioButton.style.backgroundColor = 'rgba(255, 0, 0, 0.3)';
+            });
+        });
+    </script>
+</body>
+</html>
